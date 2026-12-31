@@ -9,6 +9,16 @@ SUSPICIOUS_KEYWORDS = [
     "account", "bank", "paypal", "crypto", "wallet", "free", "bonus",
     "confirm", "password", "suspend", "alert", "support"
 ]
+TUNNEL_DOMAINS = [
+        "trycloudflare.com",
+        "ngrok-free.app",
+        "ngrok.io",
+        "serveo.net",
+        "localhost.run",
+        "loca.lt",
+        "cloudflareaccess.com",
+        "pages.dev",
+    ]
 
 def _has_ip_address(hostname: str) -> bool:
     try:
@@ -54,6 +64,12 @@ def analyze_url(url: str) -> dict:
     if "@" in url:
         score += 25
         findings.append("Contains '@' symbol — common URL masking technique.")
+
+    for tunnel in TUNNEL_DOMAINS:
+        if hostname.lower() == tunnel or hostname.lower().endswith("." + tunnel):
+            score += 45
+            findings.append(f"Hosted on temporary tunneling/free service ({tunnel}) — frequently abused for phishing.")
+            break
 
     if len(url) > 75:
         score += 10

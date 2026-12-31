@@ -26,7 +26,7 @@ pip install -r requirements.txt
 
 Scan a URL for phishing indicators:
 Bash
-python3 demaskurl.py scan "[http://paypal.com-verify-login](http://paypal.com-verify-login)@192.168.1.5/account"
+python3 demaskurl.py scan "http://paypal.com-verify-login"
 
 
 Run the URL masking demo

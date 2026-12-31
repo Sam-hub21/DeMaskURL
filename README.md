@@ -5,8 +5,7 @@ A Python-based Kali Linux CLI tool for phishing URL detection, heuristic & WHOIS
 **Developed by SAM**
 
 ## Demo
-
-![DeMaskURL Scan Report](demo.png)
+![DeMaskURL Scan Report](demo.png2.png)
 
 ## Features
 
